@@ -89,6 +89,7 @@ const [sand, sandCtx] = layer(SW, SH);
 const [butterMask, butterMaskCtx] = layer(SW, SH);
 const [butterLayer, butterCtx] = layer(SW, SH);
 const breadLocal = art.breadPath(220, 240, BREAD.w, BREAD.h);
+const crumbLocal = art.breadPath(220, 240, BREAD.w - 12, BREAD.h - 12); // the bread inside its crust
 
 // ---------------------------------------------------------------- state
 
@@ -229,7 +230,7 @@ function bake(): void {
     butterCtx.stroke();
   }
   s.save();
-  s.clip(breadLocal);
+  s.clip(crumbLocal);
   // A darker lower edge, so the buttered part stands off the bread.
   s.shadowColor = 'rgba(160,105,0,0.6)';
   s.shadowOffsetY = 2.5;
@@ -563,10 +564,22 @@ function ring(c: Ctx, x: number, y: number, rx: number, ry: number): void {
   c.restore();
 }
 
+// How many of an ingredient are still on its dish: what the rest of this kanapka needs, less the one in the hand.
+function left(item: art.Item): number {
+  let count = 0;
+  steps.forEach((s, i) => {
+    if (s.item !== item || resting) return;
+    if (i > at) count += s.need ?? 1;
+    else if (i === at) count += (s.need ?? 1) - progress;
+  });
+  return count - (carrying === item ? 1 : 0);
+}
+
 function pile(c: Ctx, item: art.Item, r: art.Rect, count: number, scale: number): void {
+  const stacked = item === 'cheese' || item === 'kotlet';
   for (let k = 0; k < count; k++) {
     c.save();
-    c.translate(r.x + r.w / 2 + (k - (count - 1) / 2) * (item === 'cheese' ? 5 : 30), r.y + r.h / 2 - (item === 'cheese' ? k * 5 : 0));
+    c.translate(r.x + r.w / 2 + (k - (count - 1) / 2) * (stacked ? 5 : 30), r.y + r.h / 2 - (stacked ? k * 5 : 0));
     c.scale(scale, scale);
     c.rotate((art.hash(k, item.length) - 0.5) * 0.4);
     art.slice(c, item, k * 7 + 1);
@@ -586,11 +599,12 @@ function draw(): void {
   art.butterDish(c, BUTTER, soft);
   pile(c, 'cheese', CHEESE, 3, 0.78);
   if (tomatoWhole) art.tomato(c, TOMATO.cx, TOMATO.cy, dirt, dirt.length === 0);
-  if (tomatoSlices > 0) pile(c, 'tomato', tomatoWhole ? { x: TOMATO_BOX.x - 20, y: TOMATO_BOX.y + 70, w: TOMATO_BOX.w, h: 80 } : TOMATO_BOX, tomatoSlices, 0.72);
+  const slices = tomatoSlices - (carrying === 'tomato' ? 1 : 0);
+  if (slices > 0) pile(c, 'tomato', tomatoWhole ? { x: TOMATO_BOX.x - 20, y: TOMATO_BOX.y + 70, w: TOMATO_BOX.w, h: 80 } : TOMATO_BOX, slices, 0.72);
   for (const item of ['pickle', 'egg', 'kotlet'] as const) {
     if (!steps.some((s) => s.item === item)) continue;
     art.dish(c, DISHES[item]);
-    pile(c, item, DISHES[item], item === 'kotlet' ? 1 : 3, item === 'kotlet' ? 0.8 : 0.7);
+    pile(c, item, DISHES[item], left(item), item === 'kotlet' ? 0.8 : 0.7);
   }
   if (thin) {
     c.save();
