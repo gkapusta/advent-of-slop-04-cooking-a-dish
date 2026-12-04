@@ -3,20 +3,51 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>A Simple Kanapka</title>
+    <meta
+      name="description"
+      content="Babcia's recipe for a sandwich with yellow cheese and tomato. Four steps, two minutes. She remembers the rest while you cook."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="A Simple Kanapka" />
+    <meta
+      property="og:description"
+      content="Babcia's recipe for a sandwich with yellow cheese and tomato. Four steps, two minutes. She remembers the rest while you cook."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%AA%3C/text%3E%3C/svg%3E"
+    />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="4" name="Cooking a dish"></advent-badge>
+    <main id="app">
+      <article id="card" aria-label="The recipe card">
+        <h1>Kanapka z żółtym serem i pomidorem</h1>
+        <p id="sub">A sandwich with yellow cheese and tomato. Babcia's recipe, <span id="no"></span>.</p>
+        <p id="meta"></p>
+        <div id="bar"><i id="bar-fill"></i></div>
+        <p id="progress"></p>
+        <ol id="steps"></ol>
+        <p id="summary" hidden></p>
+      </article>
+
+      <section id="kitchen" aria-label="The kitchen table">
+        <div id="babcia-bar">
+          <canvas id="babcia" aria-label="Babcia, knitting and watching."></canvas>
+          <div id="bubble" aria-live="polite">
+            <p id="says"></p>
+            <p id="hint"></p>
+          </div>
+        </div>
+        <canvas id="table" aria-label="The kitchen table, seen from above. Each step of the recipe is done here by hand."></canvas>
+      </section>
+    </main>
   </body>
 </html>

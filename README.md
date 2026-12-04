@@ -1,32 +1,47 @@
-# My Advent of AI Slop entry
+# A Simple Kanapka
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 4 of [Advent of AI Slop](https://advent-of-slop.quesma.com): "Cooking a dish".
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Live: https://gkapusta.github.io/advent-of-slop-04-cooking-a-dish/
 
-## Publishing
+![The recipe card with steps added in red, and the kanapka in progress](public/preview.png)
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Babcia's recipe for kanapka z żółtym serem i pomidorem, a sandwich with yellow cheese and tomato. The card says four
+steps and two minutes. You do every step by hand on the kitchen table: slice the bread, spread the butter, drag the
+cheese, shake the salt.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+While you cook, she remembers the steps she left out. "On the bare table? First the oilcloth." "Thicker." "The
+butter is from the fridge. We wait." Each one is squeezed into the card in red, the progress bar goes backwards, and
+the time estimate slips from "2 min" to "do not ask". The first kanapka takes fifteen steps. At the end the card
+compares what was planned with what happened.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+Then she makes you another one. Every next kanapka gets one more layer: ogórek kiszony, an egg, a kotlet from
+yesterday, and then more kotlety.
 
-## More
+## Sources
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+No external data, pictures, sounds or fonts. Everything is drawn in code on a canvas. The portrait of Babcia is
+reused from my day 2 entry,
+[Babcia Made You a Sweater](https://github.com/gkapusta/advent-of-slop-02-ugly-sweater).
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## How it was made
+
+- Model: Claude Fable 5.2.
+- Agent: Claude Code.
+- Tokens used: not recorded.
+
+The dish and the idea of making it a joke came from me. The concept, the script, the drawings and the code were
+written by the agent in one session, and tested by it with a scripted playthrough in headless Chrome.
+
+## Development
+
+Vite and TypeScript, no runtime dependencies.
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
 pnpm build
 ```
+
+The recipe is in `src/recipe.ts`. Every push to `main` publishes the page on GitHub Pages. Details for agents:
+[AGENTS.md](AGENTS.md).

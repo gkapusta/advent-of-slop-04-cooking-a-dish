@@ -1,0 +1,255 @@
+:root {
+  --ink: #2b2118;
+  --blue: #1d3f8a;
+  --red: #c1121f;
+  --hand: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Kitchen tiles. */
+body {
+  color: var(--ink);
+  font: 16px/1.4 Georgia, 'Times New Roman', serif;
+  background:
+    linear-gradient(transparent 0 calc(100% - 2px), #c9d3cf 0) 0 0 / 72px 72px,
+    linear-gradient(90deg, transparent 0 calc(100% - 2px), #c9d3cf 0) 0 0 / 72px 72px,
+    radial-gradient(circle at 36px 36px, #9fc0d8 0 5px, transparent 6px) 0 0 / 144px 144px,
+    #f3f1e6;
+}
+
+#app {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 16px 24px;
+  display: grid;
+  gap: 16px 22px;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+}
+
+/* A page from a squared notebook, in blue ballpoint. The additions are in red. */
+#card {
+  box-sizing: border-box;
+  padding: 16px 18px 18px 22px;
+  background:
+    linear-gradient(transparent 0 calc(100% - 1px), #b9d2ea 0) 0 0 / 18px 18px,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), #b9d2ea 0) 0 0 / 18px 18px,
+    #fdfdf8;
+  border-left: 3px solid #e59aa0;
+  box-shadow: 0 8px 24px rgb(40 30 20 / 30%);
+  transform: rotate(-0.7deg);
+  color: var(--blue);
+  font: 17px/1.3 var(--hand);
+}
+
+h1 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.15;
+  text-decoration: underline;
+}
+
+#sub {
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+
+#meta {
+  margin: 0 0 6px;
+}
+
+#meta s {
+  opacity: 0.6;
+}
+
+#meta b {
+  color: var(--red);
+}
+
+#bar {
+  height: 12px;
+  border: 2px solid var(--blue);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--blue);
+  transition: width 0.5s;
+}
+
+#progress {
+  margin: 2px 0 8px;
+  font-size: 14px;
+}
+
+#steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#steps li {
+  position: relative;
+  padding: 1px 4px 1px 44px;
+}
+
+#steps li::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 4px;
+  width: 34px;
+  text-align: right;
+}
+
+#steps li.added {
+  color: var(--red);
+  font-size: 15.5px;
+  transform: rotate(-1.2deg);
+  animation: squeeze 0.5s ease-out;
+}
+
+#steps li.added::after {
+  content: '^';
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  font-weight: 700;
+}
+
+#steps li.done {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+#steps li.current {
+  background: linear-gradient(transparent 10%, #ffe94d 10% 88%, transparent 88%);
+  opacity: 1;
+}
+
+@keyframes squeeze {
+  from {
+    max-height: 0;
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.3);
+  }
+  to {
+    max-height: 3em;
+  }
+}
+
+#summary {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 2px dashed var(--blue);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+#summary[hidden] {
+  display: none;
+}
+
+#kitchen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+#babcia-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#babcia {
+  flex: none;
+  width: 132px;
+  aspect-ratio: 300 / 250;
+}
+
+#bubble {
+  flex: 1;
+  min-height: 78px;
+  padding: 10px 14px;
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+#bubble::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 34px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-left: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+#says {
+  margin: 0;
+  min-height: 2.8em;
+  font-size: 17px;
+}
+
+#hint {
+  margin: 6px 0 0;
+  color: #6b5a3c;
+  font: italic 14px Georgia, serif;
+}
+
+#hint::before {
+  content: '\261E  ';
+  font-style: normal;
+}
+
+#table {
+  display: block;
+  width: min(100%, calc((100vh - 200px) * 900 / 640));
+  min-width: min(100%, 340px);
+  aspect-ratio: 900 / 640;
+  border: 6px solid #5a341d;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(40 30 20 / 35%);
+  touch-action: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #kitchen {
+    order: -1;
+  }
+
+  #table {
+    width: 100%;
+  }
+
+  #babcia {
+    width: 96px;
+  }
+
+  #says {
+    font-size: 15px;
+  }
+}
