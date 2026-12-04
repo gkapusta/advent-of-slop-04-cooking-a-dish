@@ -216,9 +216,11 @@ function bake(): void {
   butterCtx.clearRect(0, 0, SW, SH);
   butterCtx.drawImage(butterMask, 0, 0);
   butterCtx.globalCompositeOperation = 'source-in';
-  butterCtx.fillStyle = '#ffe27a';
+  butterCtx.fillStyle = '#ffd23f';
   butterCtx.fillRect(0, 0, SW, SH);
-  butterCtx.strokeStyle = 'rgba(255,250,215,0.9)';
+  // The knife marks go on top of the butter only. They must not replace it.
+  butterCtx.globalCompositeOperation = 'source-atop';
+  butterCtx.strokeStyle = 'rgba(255,246,200,0.85)';
   butterCtx.lineWidth = 3;
   for (let k = 0; k < 16; k++) {
     butterCtx.beginPath();
@@ -228,6 +230,9 @@ function bake(): void {
   }
   s.save();
   s.clip(breadLocal);
+  // A darker lower edge, so the buttered part stands off the bread.
+  s.shadowColor = 'rgba(160,105,0,0.6)';
+  s.shadowOffsetY = 2.5;
   s.drawImage(butterLayer, 0, 0);
   s.restore();
   layers.forEach((l, k) => {
@@ -485,9 +490,13 @@ table.addEventListener('pointerdown', (ev) => {
 
 table.addEventListener('pointermove', (ev) => {
   const p = toTable(ev);
+  const from = pointer;
   pointer = p;
   if (down === null || downAt !== at) return;
-  scrub(p);
+  // Rub along the whole path since the last event, so a quick stroke leaves no gaps.
+  const gap = current()?.kind === 'cloth' ? 40 : 12;
+  const n = Math.max(1, Math.ceil(Math.hypot(p[0] - from[0], p[1] - from[1]) / gap));
+  for (let k = 1; k <= n && downAt === at; k++) scrub([from[0] + ((p[0] - from[0]) * k) / n, from[1] + ((p[1] - from[1]) * k) / n]);
   if (carrying !== 'shaker') return;
   // A shake is the shaker changing direction, quickly, above the kanapka.
   const step = current();
